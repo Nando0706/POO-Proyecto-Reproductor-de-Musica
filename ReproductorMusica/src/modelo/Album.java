@@ -1,4 +1,4 @@
-package modulo;
+package modelo;
 
 public class Album extends Coleccion{
 	private String autor;

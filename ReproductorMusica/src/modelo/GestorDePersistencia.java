@@ -1,4 +1,4 @@
-package modulo;
+package modelo;
 
 public class GestorDePersistencia {
 	private String rutaBiblioteca;

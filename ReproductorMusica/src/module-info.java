@@ -6,4 +6,6 @@
  */
 module ReproductorMusica {
 	requires java.desktop;
+	requires com.google.gson;
+	requires jaudiotagger;
 }

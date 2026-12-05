@@ -1,4 +1,4 @@
-package modulo;
+package modelo;
 
 import java.util.List;
 import javax.swing.Timer;
