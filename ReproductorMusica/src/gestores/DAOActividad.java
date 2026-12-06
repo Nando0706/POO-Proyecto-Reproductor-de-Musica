@@ -8,7 +8,6 @@ import modelo.RegistroScrobble;
 public class DAOActividad {
 	private List<RegistroScrobble> historial;
 	private ClienteListenBrainz clienteListenBrainz;
-	private DAOBiblioteca gestor;
 	private String rutaHistorial;
 	
 	
