@@ -48,7 +48,7 @@ public class DAOBiblioteca {
 		Files.createDirectories(rutaBiblioteca.getParent());
 		Files.createDirectories(rutaPlaylist);
 		}catch (IOException e) {
-			System.err.println("Error al crear carpetas de biblioteca: " + e.getMessage());
+			System.err.println("Error al crear carpetas de biblioteca o playlist: " + e.getMessage());
 		}
 	}
 	public List<Cancion> cargarBiblioteca() {
@@ -69,6 +69,13 @@ public class DAOBiblioteca {
 		}catch(Exception e) {
 			System.err.println("Error al cargar biblioteca.json: " + e.getMessage());
             return new ArrayList<>();
+		}
+	}
+	public void guardarBiblioteca(List<Cancion> cancion) {
+		try {
+			Files.writeString(rutaBiblioteca, gson.toJson(cancion),StandardCharsets.UTF_8 );
+		}catch (IOException e) {
+			System.err.println("Error al guardar biblioteca.json: " + e.getMessage());
 		}
 	}
 }
