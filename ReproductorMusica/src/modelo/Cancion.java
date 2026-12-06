@@ -5,12 +5,22 @@ public class Cancion {
 	private String nombre;
 	private List<String> autores;
 	private double duracion;
-	private Album album;
+	private String album; // en string por culpa de la biblioteca gson
 	private int anio;
 	private String lyrics;
 	private String path; //Path del archivo de la canción.
-
+	private String pathPortada;
 	
+	public String getPathPortada() {
+		return pathPortada;
+	}
+
+
+	public void setPathPortada(String pathPortada) {
+		this.pathPortada = pathPortada;
+	}
+
+
 	public Cancion() {
 		// TODO Auto-generated constructor stub
 	}
@@ -46,12 +56,12 @@ public class Cancion {
 	}
 
 
-	public Album getAlbum() {
+	public String getAlbum() {
 		return album;
 	}
 
 
-	public void setAlbum(Album album) {
+	public void setAlbum(String album) {
 		this.album = album;
 	}
 

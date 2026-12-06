@@ -2,8 +2,12 @@ package modelo;
 
 import java.util.List;
 
+import gestores.DAOBiblioteca;
+import util.LectorMetadatos;
+
 public class BibliotecaPrincipal {
-	private GestorDePersistencia gestor;
+	private DAOBiblioteca gestor;
+	private LectorMetadatos lectorMetadatos;
 	private List<String> rutas;
 	private List<Album> albumenes;
 	private List<Album>	playlists;
