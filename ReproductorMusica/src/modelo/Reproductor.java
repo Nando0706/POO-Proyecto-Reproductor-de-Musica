@@ -2,6 +2,7 @@ package modelo;
 
 import java.util.List;
 import javax.swing.Timer;
+import javazoom.jl.player.Player;
 
 public class Reproductor {
 	private List<Cancion> colaReproduccion;
