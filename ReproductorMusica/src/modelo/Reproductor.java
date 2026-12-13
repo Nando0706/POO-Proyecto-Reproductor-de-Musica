@@ -8,9 +8,7 @@ import javazoom.jl.player.Player;
 public class Reproductor {
 	private List<Cancion> colaReproduccion;
 	private Cancion cancionActual;
-	private String modoReproduccion;
 	private boolean play;
-	private double volumen;
 	private Timer relojReproductor;
 	private RastreadorScrobble scrobble;
 	
@@ -18,12 +16,26 @@ public class Reproductor {
 	
 	public Reproductor() {
         this.colaReproduccion = new ArrayList<>();
-        this.cancionActual = null;
-        this.modoReproduccion = "No sé que poner aquí"; 
+        this.cancionActual = null; 
         this.play = false;
-        this.volumen = 1.0; 
         this.relojReproductor = new Timer(1000, null); //Actualiza cada segundo el Timer 
         this.scrobble = new RastreadorScrobble(); 
+    }
+
+	public Reproductor(Cancion cancion) { //Llama al constructor sin parámetros.
+        this();
+        if (cancion != null) {
+            this.colaReproduccion.add(cancion);
+            this.cancionActual = cancion;
+        }
+    }
+
+	public Reproductor(List<Cancion> listaParaReproducir) {
+        this(); 
+        if (listaParaReproducir != null && !listaParaReproducir.isEmpty()) {
+            this.colaReproduccion.addAll(listaParaReproducir);
+            this.cancionActual = this.colaReproduccion.get(0);
+        }
     }
 
 	public 
