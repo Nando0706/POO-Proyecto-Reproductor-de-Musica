@@ -49,36 +49,38 @@ public class LectorMetadatos {
             }
             else cancionExtraida.setDuracion(0.f);
             // por si no tiene etiquetas se le pone el nombre del archivo
-            cancionExtraida.setNombre(getNombreSinExtension(cancion.getName()));
+            String nombreArchivoSinExt = getNombreSinExtension(cancion.getName());
+            cancionExtraida.setNombre(nombreArchivoSinExt);
             String tituloTag;
-            String albumTag="Album Desconocido";
+            String albumFinal = "Album Desconocido";
 			String anioTag;
-			String lyricsTag="";
-			List <String> autores = new ArrayList<>();
+			String lyricsTag = "";
+			List<String> autores = new ArrayList<>();
 			cancionExtraida.setPath(cancion.getAbsolutePath());
 			cancionExtraida.setAnio(0);
         	cancionExtraida.setLyrics(lyricsTag);
-        	cancionExtraida.setAlbum(albumTag);
+        	cancionExtraida.setAlbum(albumFinal);
+        	cancionExtraida.setPathPortada("");
 			
 		
-            if (tag!=null) {
+            if (tag != null) {
             	tituloTag = tag.getFirst(FieldKey.TITLE);
             	if (tituloTag != null && !tituloTag.isBlank()) {
                     cancionExtraida.setNombre(tituloTag.trim());
                 }
-            	albumTag = tag.getFirst(FieldKey.ALBUM);
+            	String albumTag = tag.getFirst(FieldKey.ALBUM);
                 if (albumTag != null && !albumTag.isBlank()) {
-                    cancionExtraida.setAlbum(albumTag);
+                    albumFinal = albumTag.trim();
+                    cancionExtraida.setAlbum(albumFinal);
                 }
                 anioTag = String.valueOf(extraerAnio(tag.getFirst(FieldKey.YEAR)));
                 if (anioTag != null && !anioTag.isBlank()) {
                     cancionExtraida.setAnio(Integer.parseInt(anioTag));
                 }
-                autores =  extraerAutores(tag);
+                autores = extraerAutores(tag);
                 if (!autores.isEmpty()) {
                 	cancionExtraida.setAutores(autores);
-                }
-                else {
+                } else {
                 	autores.add("Artista Desconocido");
                 	cancionExtraida.setAutores(autores);
                 }
@@ -88,8 +90,13 @@ public class LectorMetadatos {
                     cancionExtraida.setLyrics(lyricsTag);
                 }
                 
-                String clave =autores.get(0) + "_" + albumTag;
-                String pathPortada=extraerPortada(tag,clave);
+                String clave;
+                if ("Album Desconocido".equalsIgnoreCase(albumFinal)) {
+                    clave = autores.get(0) + "_" + albumFinal + "_" + nombreArchivoSinExt;
+                } else {
+                    clave = autores.get(0) + "_" + albumFinal;
+                }
+                String pathPortada = extraerPortada(tag, clave);
                 cancionExtraida.setPathPortada(pathPortada);
                 cancionExtraida.setPath(cancion.getAbsolutePath());
                 
@@ -116,7 +123,7 @@ public class LectorMetadatos {
     	
     	try {
     	Artwork artwork = tag.getFirstArtwork();
-        if (artwork == null || artwork.getBinaryData() == null) {
+        if (artwork == null || artwork.getBinaryData() == null || artwork.getBinaryData().length == 0) {
             return "";
         }
 

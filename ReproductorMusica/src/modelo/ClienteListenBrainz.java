@@ -26,7 +26,7 @@ public class ClienteListenBrainz {
     }
 	
 	public boolean tieneToken() {
-		return userToken.isEmpty();
+		return userToken != null && !userToken.isBlank();
 	}
 	
 	public boolean enviarPlayingNow(Cancion cancion) {
@@ -85,7 +85,7 @@ public class ClienteListenBrainz {
 		metadatosCancion.add("additional_info", additionalInfo);
 		
 		String artistas="Artista desconocido";
-		if (!autores.isEmpty() && autores!=null) artistas=String.join(", ", autores);
+		if (autores != null && !autores.isEmpty()) artistas=String.join(", ", autores);
 		metadatosCancion.addProperty("artist_name", artistas);
 		metadatosCancion.addProperty("track_name", titulo);
 		if (album != null && !album.isBlank() && !album.equalsIgnoreCase("Album desconocido")) {

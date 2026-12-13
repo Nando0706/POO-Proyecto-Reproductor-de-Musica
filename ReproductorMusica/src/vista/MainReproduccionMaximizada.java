@@ -166,12 +166,12 @@ public class MainReproduccionMaximizada extends JFrame {
 				usandoListenBrainz = true;
 				btnModoFuente.setText("Fuente: ListenBrainz");
 				btnModoFuente.setForeground(new Color(53, 48, 112));
-				lblInfoPista.setText("Conectado a ListenBrainz");
+				//lblInfoPista.setText("Conectado a ListenBrainz");
 			} else {
 				usandoListenBrainz = false;
 				btnModoFuente.setText("Fuente: Local");
 				btnModoFuente.setForeground(UIManager.getColor("ToggleButton.foreground"));
-				lblInfoPista.setText("Modo: Contenido Local");
+				//lblInfoPista.setText("Modo: Contenido Local");
 			}
 		});
 		panelNav.add(btnModoFuente);
@@ -184,9 +184,9 @@ public class MainReproduccionMaximizada extends JFrame {
 		JButton btnReciente = new JButton("Actividad reciente");
 		btnReciente.addActionListener(e -> {
 			if (usandoListenBrainz) {
-				lblInfoPista.setText("ListenBrainz: Listens recientes");
+				//lblInfoPista.setText("ListenBrainz: Listens recientes");
 			} else {
-				lblInfoPista.setText("Local: Actividad reciente");
+				//lblInfoPista.setText("Local: Actividad reciente");
 			}
 		});
 		panelSeleccion.add(btnReciente);

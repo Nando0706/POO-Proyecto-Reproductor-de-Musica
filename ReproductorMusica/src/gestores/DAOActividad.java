@@ -29,7 +29,7 @@ public class DAOActividad {
 	
 	
 	public DAOActividad(String rutaBase) {
-		rutaHistorial=Paths.get(rutaBase,"historial");
+		rutaHistorial=Paths.get(rutaBase,"historial.json");
 		gson = new GsonBuilder().setPrettyPrinting()
                 .registerTypeAdapter(LocalDate.class, (JsonSerializer<LocalDate>) (src, typeOfSrc, context) ->
                 new JsonPrimitive(src.toString()))
@@ -45,7 +45,7 @@ public class DAOActividad {
 	public void crearCarpeta()
 	{
 		try {
-			Files.createDirectories(rutaHistorial);
+			Files.createDirectories(rutaHistorial.getParent());
 		} catch (IOException e) {
 			System.err.println("Error al crear carpeta" + e);
 		}
