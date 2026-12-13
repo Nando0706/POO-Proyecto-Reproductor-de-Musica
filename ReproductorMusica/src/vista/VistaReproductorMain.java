@@ -55,6 +55,8 @@ public class VistaReproductorMain extends JFrame {
 	private JButton btnAnterior;
 	private JButton btnPlay;
 	private JButton btnSiguiente;
+	private JButton btnRetroceder;
+	private JButton btnAdelantar;
 	private ImageIcon iconoPlay;
 	private ImageIcon iconoPausa;
 
@@ -141,8 +143,12 @@ public class VistaReproductorMain extends JFrame {
 		iconoPausa = cargarIcono("Pause.png");
 		btnAnterior = new JButton(cargarIcono("Previous1.png"));
 		panelBotones.add(btnAnterior);
+		btnRetroceder = new JButton("-15 s");
+		panelBotones.add(btnRetroceder);
 		btnPlay = new JButton(iconoPlay);
 		panelBotones.add(btnPlay);
+		btnAdelantar = new JButton("+15 s");
+		panelBotones.add(btnAdelantar);
 		btnSiguiente = new JButton(cargarIcono("Next.png"));
 		panelBotones.add(btnSiguiente);
 	}
@@ -295,6 +301,14 @@ public class VistaReproductorMain extends JFrame {
 
 	public JButton getBtnPlay() {
 		return btnPlay;
+	}
+
+	public JButton getBtnRetroceder() {
+		return btnRetroceder;
+	}
+
+	public JButton getBtnAdelantar() {
+		return btnAdelantar;
 	}
 
 	public JButton getBtnSiguiente() {

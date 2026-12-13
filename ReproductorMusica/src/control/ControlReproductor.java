@@ -11,8 +11,10 @@ import modelo.Cancion;
 import modelo.Reproductor;
 import vista.VistaReproductorMain;
 
-// Controla play/pausa, siguiente y anterior
+// Controla play/pausa, siguiente, anterior, adelantar y retroceder
 public class ControlReproductor implements ActionListener {
+	private static final int SALTO_SEGUNDOS = 15;
+
 	private VistaReproductorMain vista;
 	private Reproductor reproductor;
 	private Timer reloj; // avisa cada medio segundo
@@ -24,6 +26,8 @@ public class ControlReproductor implements ActionListener {
 		vista.getBtnPlay().addActionListener(this);
 		vista.getBtnSiguiente().addActionListener(this);
 		vista.getBtnAnterior().addActionListener(this);
+		vista.getBtnAdelantar().addActionListener(this);
+		vista.getBtnRetroceder().addActionListener(this);
 
 		// Doble clic en una canción de la tabla
 		vista.getTablaCanciones().addMouseListener(new MouseAdapter() {
@@ -53,6 +57,10 @@ public class ControlReproductor implements ActionListener {
 			reproductor.siguiente();
 		} else if (e.getSource() == vista.getBtnAnterior()) {
 			reproductor.anterior();
+		} else if (e.getSource() == vista.getBtnAdelantar()) {
+			reproductor.saltar(SALTO_SEGUNDOS);
+		} else if (e.getSource() == vista.getBtnRetroceder()) {
+			reproductor.saltar(-SALTO_SEGUNDOS);
 		}
 		actualizarVista();
 	}

@@ -18,12 +18,12 @@ public class Reproductor {
 	public void reproducir(List<Cancion> canciones, int posicion) {
 		this.cola = new ArrayList<>(canciones);
 		this.posicion = posicion;
-		iniciarCancion();
+		iniciarCancion(0);
 	}
 
-	private void iniciarCancion() {
+	private void iniciarCancion(int segundoInicio) {
 		detener();
-		hilo = new HiloReproduccion(getCancionActual().getPath());
+		hilo = new HiloReproduccion(getCancionActual(), segundoInicio);
 		hilo.start();
 	}
 
@@ -41,6 +41,24 @@ public class Reproductor {
 		}
 	}
 
+	// Con un número positivo adelanta y con uno negativo retrocede
+	public void saltar(int cantidad) {
+		if (hilo == null) {
+			return;
+		}
+		int nuevoSegundo = hilo.getSegundos() + cantidad;
+		if (nuevoSegundo < 0) {
+			nuevoSegundo = 0;
+		}
+		if (cantidad > 0 && nuevoSegundo >= getCancionActual().getDuracion()) {
+			siguiente(); // el salto se pasa del final de la canción
+			return;
+		}
+		boolean estabaPausado = hilo.isPausado();
+		iniciarCancion(nuevoSegundo);
+		hilo.setPausado(estabaPausado);
+	}
+
 	// Al llegar al final de la cola vuelve a la primera
 	public void siguiente() {
 		if (cola.isEmpty()) {
@@ -50,7 +68,7 @@ public class Reproductor {
 		if (posicion == cola.size()) {
 			posicion = 0;
 		}
-		iniciarCancion();
+		iniciarCancion(0);
 	}
 
 	// Si está en la primera pasa a la última
@@ -62,7 +80,7 @@ public class Reproductor {
 		if (posicion < 0) {
 			posicion = cola.size() - 1;
 		}
-		iniciarCancion();
+		iniciarCancion(0);
 	}
 
 	// Devuelve null si todavía no se ha reproducido nada
