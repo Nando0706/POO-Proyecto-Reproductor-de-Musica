@@ -1,6 +1,7 @@
 package modelo;
 
 import java.util.List;
+import java.util.ArrayList;
 import javax.swing.Timer;
 import javazoom.jl.player.Player;
 
@@ -16,7 +17,17 @@ public class Reproductor {
 	
 	
 	public Reproductor() {
-		// TODO Auto-generated constructor stub
-	}
+        this.colaReproduccion = new ArrayList<>();
+        this.cancionActual = null;
+        this.modoReproduccion = "No sé que poner aquí"; 
+        this.play = false;
+        this.volumen = 1.0; 
+        this.relojReproductor = new Timer(1000, null); //Actualiza cada segundo el Timer 
+        this.scrobble = new RastreadorScrobble(); 
+    }
+
+	public 
+
+	
 
 }
