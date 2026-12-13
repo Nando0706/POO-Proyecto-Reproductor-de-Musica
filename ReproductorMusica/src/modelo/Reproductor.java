@@ -32,7 +32,7 @@ public class Reproductor {
 
 	public Reproductor(List<Cancion> listaParaReproducir) {
         this(); 
-        if (listaParaReproducir != null && !listaParaReproducir.isEmpty()) {
+        if (listaParaReproducir != null && !listaParaReproducir.isEmpty()) {//¿La lista existe y si si, tiene músicas?
             this.colaReproduccion.addAll(listaParaReproducir);
             this.cancionActual = this.colaReproduccion.get(0);
         }
