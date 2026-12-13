@@ -1,70 +1,90 @@
 package control;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
-import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
-import javax.swing.border.EmptyBorder;
+import javax.swing.Timer;
 
+import modelo.Cancion;
+import modelo.Reproductor;
 import vista.VistaReproductorMain;
 
-public class ControlReproductor implements ActionListener{
+// Controla play/pausa, siguiente y anterior
+public class ControlReproductor implements ActionListener {
 	private VistaReproductorMain vista;
-	
-	public ControlReproductor(VistaReproductorMain vista) {
+	private Reproductor reproductor;
+	private Timer reloj; // avisa cada medio segundo
+
+	public ControlReproductor(VistaReproductorMain vista, Reproductor reproductor) {
 		this.vista = vista;
-		vista.getBtnTipoVista().addActionListener(this);
+		this.reproductor = reproductor;
+
+		vista.getBtnPlay().addActionListener(this);
+		vista.getBtnSiguiente().addActionListener(this);
+		vista.getBtnAnterior().addActionListener(this);
+
+		// Doble clic en una canción de la tabla
+		vista.getTablaCanciones().addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				if (e.getClickCount() == 2) {
+					reproducirSeleccionada();
+				}
+			}
+		});
+
+		reloj = new Timer(500, this);
+		reloj.start();
 	}
-	
+
+	@Override
 	public void actionPerformed(ActionEvent e) {
-		if(e.getSource() == vista.getBtnTipoVista()) {
-			vista.getPanelCentral().show
+		if (e.getSource() == reloj) {
+			revisarCancion();
+		} else if (e.getSource() == vista.getBtnPlay()) {
+			if (reproductor.hayCancionCargada()) {
+				reproductor.pausarOContinuar();
+			} else {
+				reproducirSeleccionada();
+			}
+		} else if (e.getSource() == vista.getBtnSiguiente()) {
+			reproductor.siguiente();
+		} else if (e.getSource() == vista.getBtnAnterior()) {
+			reproductor.anterior();
+		}
+		actualizarVista();
+	}
+
+	// La lista que se ve en la tabla se convierte en la cola de reproducción
+	private void reproducirSeleccionada() {
+		if (vista.getCancionesMostradas().isEmpty()) {
+			return;
+		}
+		int fila = vista.getTablaCanciones().getSelectedRow();
+		if (fila == -1) {
+			fila = 0; // no hay ninguna seleccionada: empieza por la primera
+		}
+		reproductor.reproducir(vista.getCancionesMostradas(), fila);
+		actualizarVista();
+	}
+
+	// Pasa a la siguiente cuando termina una canción, o avisa si falló
+	private void revisarCancion() {
+		if (reproductor.cancionTerminada()) {
+			reproductor.siguiente();
+		} else if (reproductor.huboFallo()) {
+			reproductor.detener();
+			vista.mostrarMensaje("No se pudo reproducir: " + reproductor.getCancionActual().getNombre());
 		}
 	}
-	
-	
-	public void agregarTarjetaCancion(String nombre, String autor, ImageIcon pathPortada) {
-		JPanel tarjeta = new JPanel(new BorderLayout(0, 5));
-		tarjeta.setPreferredSize(new Dimension(150, 195));
-		tarjeta.setBackground(new Color(245, 247, 250));
-		tarjeta.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(210, 215, 225)),
-				new EmptyBorder(8, 8, 8, 8)));
 
-		JLabel lblImagen = new JLabel();
-		lblImagen.setHorizontalAlignment(SwingConstants.CENTER);
-		lblImagen.setOpaque(true);
-		lblImagen.setBackground(new Color(220, 228, 240));
-		if (caratula != null) {
-			lblImagen.setIcon(caratula);
-		} else {
-			lblImagen.setText("♪");
-			lblImagen.setFont(new Font("Segoe UI", Font.BOLD, 36));
+	private void actualizarVista() {
+		vista.mostrarEstado(reproductor.estaSonando());
+		Cancion actual = reproductor.getCancionActual();
+		if (actual != null) {
+			vista.mostrarCancionActual(actual, reproductor.getSegundos());
 		}
-		tarjeta.add(lblImagen, BorderLayout.CENTER);
-
-		JPanel panelTexto = new JPanel();
-		panelTexto.setLayout(new BoxLayout(panelTexto, BoxLayout.Y_AXIS));
-		panelTexto.setOpaque(false);
-
-		JLabel lblTitulo = new JLabel(titulo);
-		JLabel lblArtista = new JLabel(artista);
-		lblArtista.setForeground(Color.DARK_GRAY);
-
-		panelTexto.add(lblTitulo);
-		panelTexto.add(lblArtista);
-		tarjeta.add(panelTexto, BorderLayout.SOUTH);
-
-		panelCuadriculaCanciones.add(tarjeta);
 	}
-	
 }
