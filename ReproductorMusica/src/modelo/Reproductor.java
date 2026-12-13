@@ -25,11 +25,15 @@ public class Reproductor {
 	
 	
 	public Reproductor() {
+        this((RastreadorScrobble) null);
+    }
+
+	public Reproductor(RastreadorScrobble scrobble) {
         this.colaReproduccion = new ArrayList<>();
-        this.cancionActual = null; 
+        this.cancionActual = null;
         this.play = false;
-        this.relojReproductor = new Timer(1000, null); //Actualiza cada segundo el Timer 
-        this.scrobble = new RastreadorScrobble(); 
+        this.relojReproductor = new Timer(1000, null); // Actualiza cada segundo el Timer
+        this.scrobble = scrobble;
     }
 
 	public Reproductor(Cancion cancion) { //Llama al constructor sin parámetros.
@@ -106,5 +110,13 @@ public class Reproductor {
     	if (relojReproductor != null) {
         	relojReproductor.stop();
     	}
+	}
+
+	public RastreadorScrobble getScrobble() {
+		return scrobble;
+	}
+
+	public void setScrobble(RastreadorScrobble scrobble) {
+		this.scrobble = scrobble;
 	}
 }

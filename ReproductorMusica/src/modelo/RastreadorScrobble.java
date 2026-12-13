@@ -25,8 +25,7 @@ public class RastreadorScrobble {
 		
 	}
 	public void acumularTiempo(int tiempo) {
-		
-	        if (cancionActual == null || registrado) {
+	        if (cancionActual == null || registrado || tiempo <= 0) {
 	            return;
 	        }
 
@@ -35,7 +34,7 @@ public class RastreadorScrobble {
 	            return;
 	        }
 
-	        tiempoAcumulado++;
+	        tiempoAcumulado += tiempo;
 
 	        // Regla 2: Meta = 50% de la canción o 240 segundos (4 min), lo que ocurra primero
 	        int metaSegundos = Math.min((int) (cancionActual.getDuracion() * 0.5f), MAXIMO_SEGUNDOS);

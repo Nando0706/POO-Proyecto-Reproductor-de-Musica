@@ -21,7 +21,7 @@ import gestores.DAOBiblioteca;
 import util.LectorMetadatos;
 
 public class BibliotecaPrincipal extends Coleccion {
-	private static final Set<String> EXTENSIONES_SOPORTADAS = Set.of(".mp3", ".flac");
+	private static final Set<String> EXTENSIONES_SOPORTADAS = Set.of(".mp3");
 
 	private DAOBiblioteca gestorBiblioteca;
 	private LectorMetadatos lectorMetadatos;
