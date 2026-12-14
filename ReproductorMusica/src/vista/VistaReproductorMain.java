@@ -74,12 +74,12 @@ public class VistaReproductorMain extends JFrame {
 		crearPanelControles();
 	}
 
-	// ---------- Construcción de la ventana ----------
-
+	//Construccion Panel superior
+	
 	private void crearPanelSuperior() {
 		JPanel panelSuperior = new JPanel(new BorderLayout());
 		getContentPane().add(panelSuperior, BorderLayout.NORTH);
-
+		
 		JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.LEFT));
 		panelSuperior.add(panelBotones, BorderLayout.WEST);
 
@@ -103,16 +103,22 @@ public class VistaReproductorMain extends JFrame {
 		panelBuscar.add(btnBuscar);
 	}
 
+	
+	
+	//Crear panel izquierdo
+	
 	private void crearListaIzquierda() {
 		modeloLista = new DefaultListModel<>();
 		listaColecciones = new JList<>(modeloLista);
 		listaColecciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-		JScrollPane scroll = new JScrollPane(listaColecciones);
-		scroll.setPreferredSize(new Dimension(200, 0));
-		getContentPane().add(scroll, BorderLayout.WEST);
+		JScrollPane scrollCarpetas = new JScrollPane(listaColecciones);
+		scrollCarpetas.setPreferredSize(new Dimension(200, 0));
+		getContentPane().add(scrollCarpetas, BorderLayout.WEST);
 	}
 
+	//Crear panel central
+	
 	private void crearTabla() {
 		String[] columnas = { "Título", "Artista", "Álbum", "Duración" };
 		modeloTabla = new DefaultTableModel(columnas, 0);
@@ -122,6 +128,10 @@ public class VistaReproductorMain extends JFrame {
 		getContentPane().add(new JScrollPane(tablaCanciones), BorderLayout.CENTER);
 	}
 
+	
+	
+	//Crear panel inferior
+	
 	private void crearPanelControles() {
 		JPanel panelControles = new JPanel(new BorderLayout(10, 5));
 		panelControles.setBorder(new EmptyBorder(8, 20, 8, 20));
@@ -157,9 +167,10 @@ public class VistaReproductorMain extends JFrame {
 		return new ImageIcon(getClass().getResource("/imagenes/" + nombre));
 	}
 
-	// ---------- Mostrar datos ----------
+	
 
-	// Llena la lista izquierda: la biblioteca, las playlists y los álbumes
+	//Llena la lista izquierda: la biblioteca, las playlists y los álbumes
+	
 	public void mostrarListas(BibliotecaPrincipal biblioteca) {
 		modeloLista.clear();
 		modeloLista.addElement(biblioteca);
@@ -171,15 +182,20 @@ public class VistaReproductorMain extends JFrame {
 		}
 		listaColecciones.setSelectedIndex(0);
 	}
-
+	
+	//Muestra canciones al vaciar la barra de busqueda
+	
 	public void mostrarColeccion(Coleccion coleccion) {
 		campoBusqueda.setText("");
 		mostrarCanciones(coleccion.getCanciones());
 	}
-
+	
+	
+	//Muestra canciones de playlist y albumes
+	
 	public void mostrarCanciones(List<Cancion> canciones) {
 		cancionesMostradas = new ArrayList<>(canciones);
-		modeloTabla.setRowCount(0); // borra las filas anteriores
+		modeloTabla.setRowCount(0); //borra las filas anteriores
 		for (Cancion cancion : canciones) {
 			Object[] fila = { cancion.getNombre(), cancion.getArtista(), cancion.getAlbum(),
 					formatearTiempo(cancion.getDuracion()) };
@@ -187,6 +203,9 @@ public class VistaReproductorMain extends JFrame {
 		}
 	}
 
+	
+	//Muestra la cancion con reproduccion actual
+	
 	public void mostrarCancionActual(Cancion cancion, int segundos) {
 		lblCancionActual.setText(cancion.getNombre() + " - " + cancion.getArtista());
 		lblTiempo.setText(formatearTiempo(segundos) + " / " + formatearTiempo(cancion.getDuracion()));
@@ -194,6 +213,8 @@ public class VistaReproductorMain extends JFrame {
 		barraProgreso.setValue(segundos);
 	}
 
+	//Muestra estado del icono de la cancion
+	
 	public void mostrarEstado(boolean sonando) {
 		if (sonando) {
 			btnPlay.setIcon(iconoPausa);
@@ -202,12 +223,14 @@ public class VistaReproductorMain extends JFrame {
 		}
 	}
 
-	// Convierte 125 segundos en "2:05"
+	// Convierte segundos en minutos formato (0:00).
+	
 	private String formatearTiempo(int segundos) {
 		return String.format("%d:%02d", segundos / 60, segundos % 60);
 	}
 
-	// ---------- Ventanas para preguntar o avisar ----------
+	
+	//Ventanas para preguntar o avisar 
 
 	public void mostrarMensaje(String mensaje) {
 		JOptionPane.showMessageDialog(this, mensaje);
@@ -223,6 +246,7 @@ public class VistaReproductorMain extends JFrame {
 	}
 
 	// Devuelve null si el usuario cancela
+	
 	public File elegirCarpeta() {
 		JFileChooser selector = new JFileChooser();
 		selector.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
@@ -233,18 +257,21 @@ public class VistaReproductorMain extends JFrame {
 	}
 
 	// Devuelve null si el usuario cancela
+	
 	public Playlist elegirPlaylist(List<Playlist> playlists) {
 		return (Playlist) JOptionPane.showInputDialog(this, "Elige la playlist:", "Agregar a playlist",
 				JOptionPane.QUESTION_MESSAGE, null, playlists.toArray(), playlists.get(0));
 	}
 
-	// ---------- Lo que eligió el usuario ----------
-
+	
+	//Seleccion de usuario
+	
 	public Coleccion getColeccionSeleccionada() {
 		return listaColecciones.getSelectedValue();
 	}
 
 	// Devuelve null si no hay ninguna fila seleccionada
+	
 	public Cancion getCancionSeleccionada() {
 		int fila = tablaCanciones.getSelectedRow();
 		if (fila == -1) {
@@ -257,7 +284,7 @@ public class VistaReproductorMain extends JFrame {
 		return cancionesMostradas;
 	}
 
-	// ---------- Getters para que los controladores escuchen los componentes ----------
+	// Getters
 
 	public JButton getBtnAgregarCarpeta() {
 		return btnAgregarCarpeta;

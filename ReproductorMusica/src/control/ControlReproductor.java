@@ -12,6 +12,7 @@ import modelo.Reproductor;
 import vista.VistaReproductorMain;
 
 // Controla play/pausa, siguiente, anterior, adelantar y retroceder
+
 public class ControlReproductor implements ActionListener {
 	private static final int SALTO_SEGUNDOS = 15;
 
@@ -30,6 +31,7 @@ public class ControlReproductor implements ActionListener {
 		vista.getBtnRetroceder().addActionListener(this);
 
 		// Doble clic en una canción de la tabla
+		
 		vista.getTablaCanciones().addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
@@ -66,6 +68,7 @@ public class ControlReproductor implements ActionListener {
 	}
 
 	// La lista que se ve en la tabla se convierte en la cola de reproducción
+	
 	private void reproducirSeleccionada() {
 		if (vista.getCancionesMostradas().isEmpty()) {
 			return;
@@ -79,6 +82,7 @@ public class ControlReproductor implements ActionListener {
 	}
 
 	// Pasa a la siguiente cuando termina una canción, o avisa si falló
+	
 	private void revisarCancion() {
 		if (reproductor.cancionTerminada()) {
 			reproductor.siguiente();

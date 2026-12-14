@@ -11,6 +11,7 @@ import modelo.Playlist;
 import vista.VistaReproductorMain;
 
 // Controla crear y eliminar playlists, y agregar o quitar sus canciones
+
 public class ControlPlaylist implements ActionListener {
 	private VistaReproductorMain vista;
 	private BibliotecaPrincipal biblioteca;
@@ -101,6 +102,7 @@ public class ControlPlaylist implements ActionListener {
 	}
 
 	// La lista izquierda también contiene la biblioteca y los álbumes, que no son playlists
+	
 	private Playlist obtenerPlaylistSeleccionada() {
 		Coleccion seleccionada = vista.getColeccionSeleccionada();
 		if (seleccionada instanceof Playlist) {
